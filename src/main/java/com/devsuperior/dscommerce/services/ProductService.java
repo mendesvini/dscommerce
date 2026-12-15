@@ -31,8 +31,8 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public Page<ProductDto> listProduct(Pageable pageable) {
-        Page<Product> product = productRepository.findAll(pageable);
+    public Page<ProductDto> listProduct(String name,Pageable pageable) {
+        Page<Product> product = productRepository.searchByName(name,pageable);
         return product.map(x-> new ProductDto(x));
     }
 

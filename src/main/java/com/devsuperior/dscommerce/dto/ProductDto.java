@@ -35,8 +35,6 @@ public class ProductDto {
         this.imgUrl = product.getImgUrl();
     }
 
-
-
     public Long getId() {
         return id;
     }

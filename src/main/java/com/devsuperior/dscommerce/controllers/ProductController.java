@@ -28,8 +28,9 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<ProductDto>> getProducts(Pageable pageable) {
-        Page page =  productService.listProduct(pageable);
+    public ResponseEntity<Page<ProductDto>> getProducts(@RequestParam(name="name",defaultValue = "")
+                                                            String name,Pageable pageable) {
+        Page<ProductDto> page =  productService.listProduct(name,pageable);
         return ResponseEntity.ok(page);
     }
 

@@ -13,8 +13,9 @@ public class Order {
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private Long id;
 
+    @Column(columnDefinition = "TIMESTAMP WITHOUT TIME ZONE")
     private Instant moment;
-    private OrderStatus orderStatus;
+    private OrderStatus order_status;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="client_id")
@@ -29,7 +30,7 @@ public class Order {
     public Order(Long id, Instant moment, OrderStatus orderStatus, User client, Payment payment) {
         this.id = id;
         this.moment = moment;
-        this.orderStatus = orderStatus;
+        this.order_status = orderStatus;
         this.client = client;
         this.payment = payment;
     }
@@ -51,11 +52,11 @@ public class Order {
     }
 
     public OrderStatus getOrderStatus() {
-        return orderStatus;
+        return order_status;
     }
 
     public void setOrderStatus(OrderStatus orderStatus) {
-        this.orderStatus = orderStatus;
+        this.order_status = orderStatus;
     }
 
     public User getClient() {

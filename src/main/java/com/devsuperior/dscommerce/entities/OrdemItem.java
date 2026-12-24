@@ -7,7 +7,7 @@ import jakarta.persistence.Table;
 import java.util.Objects;
 
 @Entity
-@Table(name = "tb_ordem_Item")
+@Table(name = "tb_order_item")
 public class OrdemItem {
 
     @EmbeddedId

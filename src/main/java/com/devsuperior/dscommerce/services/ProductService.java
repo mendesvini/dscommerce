@@ -1,8 +1,11 @@
 package com.devsuperior.dscommerce.services;
 
+import com.devsuperior.dscommerce.dto.CategoryDto;
 import com.devsuperior.dscommerce.dto.ProductDto;
 import com.devsuperior.dscommerce.dto.ProductMinDto;
+import com.devsuperior.dscommerce.entities.Category;
 import com.devsuperior.dscommerce.entities.Product;
+import com.devsuperior.dscommerce.repositories.CategoryRepository;
 import com.devsuperior.dscommerce.repositories.ProductRepository;
 import com.devsuperior.dscommerce.services.excepitons.DatabaseException;
 import com.devsuperior.dscommerce.services.excepitons.ResourceNotFoundException;
@@ -22,6 +25,8 @@ import java.util.Optional;
 public class ProductService {
     @Autowired
     private ProductRepository productRepository;
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     @Transactional(readOnly = true)
     public ProductDto getProductById(Long id){
@@ -37,12 +42,18 @@ public class ProductService {
         return product.map(x-> new ProductMinDto(x));
     }
 
-    private void tranferirDados(ProductDto produtcDto, Product product){
+    private void tranferirDados(ProductDto produtcDto, Product product) {
+
         product.setId(produtcDto.getId());
         product.setName(produtcDto.getName());
         product.setDescription(produtcDto.getDescription());
         product.setPrice(produtcDto.getPrice());
         product.setImgUrl(produtcDto.getImgUrl());
+        product.getCategories().clear();
+        for(CategoryDto category : produtcDto.getCategories()) {
+            Category categories = categoryRepository.getReferenceById(category.getId());
+            product.getCategories().add(categories);
+        }
     }
 
     @Transactional

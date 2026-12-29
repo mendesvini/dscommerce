@@ -1,4 +1,4 @@
-package com.devsuperior.dscommerce.dto;
+package com.devsuperior.dscommerce.dto.error;
 
 import java.time.Instant;
 import java.util.ArrayList;

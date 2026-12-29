@@ -1,8 +1,8 @@
 package com.devsuperior.dscommerce.controllers.handlers;
 
 
-import com.devsuperior.dscommerce.dto.CustomError;
-import com.devsuperior.dscommerce.dto.ViolationData;
+import com.devsuperior.dscommerce.dto.error.CustomError;
+import com.devsuperior.dscommerce.dto.error.ViolationData;
 import com.devsuperior.dscommerce.services.excepitons.DatabaseException;
 import com.devsuperior.dscommerce.services.excepitons.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,8 +14,6 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import java.time.               Instant;
-import java.util.HashMap;
-import java.util.Map;
 
 @ControllerAdvice
 public class ControllerException {

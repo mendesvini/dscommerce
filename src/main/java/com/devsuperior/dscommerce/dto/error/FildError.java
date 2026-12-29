@@ -1,4 +1,4 @@
-package com.devsuperior.dscommerce.dto;
+package com.devsuperior.dscommerce.dto.error;
 
 public class FildError {
     private String fild;

@@ -1,6 +1,7 @@
 package com.devsuperior.dscommerce.services;
 
 import com.devsuperior.dscommerce.dto.ProductDto;
+import com.devsuperior.dscommerce.dto.ProductMinDto;
 import com.devsuperior.dscommerce.entities.Product;
 import com.devsuperior.dscommerce.repositories.ProductRepository;
 import com.devsuperior.dscommerce.services.excepitons.DatabaseException;
@@ -31,9 +32,9 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public Page<ProductDto> listProduct(String name,Pageable pageable) {
+    public Page<ProductMinDto> listProduct(String name, Pageable pageable) {
         Page<Product> product = productRepository.searchByName(name,pageable);
-        return product.map(x-> new ProductDto(x));
+        return product.map(x-> new ProductMinDto(x));
     }
 
     private void tranferirDados(ProductDto produtcDto, Product product){

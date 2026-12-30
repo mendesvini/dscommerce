@@ -4,6 +4,7 @@ package com.devsuperior.dscommerce.controllers.handlers;
 import com.devsuperior.dscommerce.dto.error.CustomError;
 import com.devsuperior.dscommerce.dto.error.ViolationData;
 import com.devsuperior.dscommerce.services.excepitons.DatabaseException;
+import com.devsuperior.dscommerce.services.excepitons.ForbidenException;
 import com.devsuperior.dscommerce.services.excepitons.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -28,6 +29,13 @@ public class ControllerException {
     @ExceptionHandler(DatabaseException.class)
     public ResponseEntity<CustomError> dbviolation(DatabaseException e, HttpServletRequest request){
         HttpStatus status = HttpStatus.BAD_REQUEST;
+        CustomError customError = new CustomError(Instant.now(),status.value(), e.getMessage(),request.getRequestURI());
+        return ResponseEntity.status(status).body(customError);
+    }
+
+    @ExceptionHandler(ForbidenException.class)
+    public ResponseEntity<CustomError> forbiden(ForbidenException e, HttpServletRequest request){
+        HttpStatus status = HttpStatus.FORBIDDEN;
         CustomError customError = new CustomError(Instant.now(),status.value(), e.getMessage(),request.getRequestURI());
         return ResponseEntity.status(status).body(customError);
     }

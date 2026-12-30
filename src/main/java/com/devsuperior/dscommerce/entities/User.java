@@ -85,6 +85,15 @@ public class User implements UserDetails {
         this.birthdate = birthdate;
     }
 
+    public boolean verificaRoles(String name){
+        for(Role role : roles){
+            if(role.getAuthority().equals(name)){
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return roles;

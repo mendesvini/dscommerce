@@ -24,7 +24,7 @@ public class Order {
     @OneToOne(mappedBy = "order", cascade = CascadeType.ALL)
     private Payment payment;
 
-    @OneToMany(mappedBy = "id.order")
+    @OneToMany(mappedBy = "id.order",cascade = CascadeType.ALL)
     private Set<OrdemItem> orderItems = new HashSet<>();
 
     public Order(Long id, Instant moment, OrderStatus orderStatus, User client, Payment payment) {
@@ -34,6 +34,8 @@ public class Order {
         this.client = client;
         this.payment = payment;
     }
+
+    public Order(){}
 
     public Long getId() {
         return id;

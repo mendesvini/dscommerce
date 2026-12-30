@@ -14,6 +14,7 @@ public class ViolationData extends CustomError {
     List<FildError> errors = new ArrayList<>();
 
     public void addError(String field, String message) {
+        errors.removeIf(x->x.getMessage().equals(message));
         errors.add(new FildError(field, message));
     }
 

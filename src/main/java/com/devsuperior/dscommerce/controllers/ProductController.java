@@ -46,6 +46,7 @@ public class ProductController {
     }
 
     @PreAuthorize("hasAnyRole('ROLE_ADMIN')")
+    @PostMapping(value = "/{id}")
     public ResponseEntity<ProductDto> updateProduct(@PathVariable  Long id,@Valid @RequestBody ProductDto productDto) {
         productDto = productService.atualizarDados(id, productDto);
         return ResponseEntity.ok(productDto);
